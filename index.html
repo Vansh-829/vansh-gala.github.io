@@ -2,279 +2,570 @@
 <html lang="en">
 
 <head>
-    <title>Resume</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="css/bootstrap.min.css" />
-    <link rel="stylesheet" href="css/main.css" />
-    <link rel="stylesheet" href="css/index.css" />
-    <link rel="stylesheet" href="css/footer.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vansh Gala Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
 
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1120;
+            color: #e5e7eb;
+            transition: .3s
+        }
+
+        body.light {
+            background: #f8fafc;
+            color: #111
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 30px 20px
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold
+        }
+
+        .nav a,
+        .btn {
+            background: #1e293b;
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 12px;
+            margin-left: 10px;
+            border: none;
+            cursor: pointer
+        }
+
+        .light .nav a,
+        .light .btn {
+            background: #e2e8f0;
+            color: #111
+        }
+
+        .card,
+        .hero {
+            background: #111827;
+            border-radius: 24px;
+            padding: 28px;
+            border: 1px solid rgba(255, 255, 255, .06);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .25)
+        }
+
+        .light .card,
+        .light .hero {
+            background: #fff
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px
+        }
+
+        .hero-wrap {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+
+        .hero img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover
+        }
+
+        .muted {
+            color: #94a3b8
+        }
+
+        .light .muted {
+            color: #475569
+        }
+
+        .section {
+            margin-top: 28px
+        }
+
+        .list li {
+            margin: 12px 0;
+            margin-left: 18px;
+            line-height: 1.6
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+
+        .tag {
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: #1e293b
+        }
+
+        .light .tag {
+            background: #e2e8f0;
+            color: #111
+        }
+
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px
+        }
+
+        .flip-card {
+            perspective: 1000px;
+            min-height: 420px
+        }
+
+        .flip-inner {
+            position: relative;
+            width: 100%;
+            min-height: 420px;
+            transition: transform .8s;
+            transform-style: preserve-3d;
+            cursor: pointer
+        }
+
+        .flip-card.flipped .flip-inner {
+            transform: rotateY(180deg)
+        }
+
+        .flip-front,
+        .flip-back {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            border-radius: 24px;
+            padding: 28px;
+            background: linear-gradient(145deg, #111827, #1f2937);
+            border: 1px solid rgba(255, 255, 255, .06)
+        }
+
+        .light .flip-front,
+        .light .flip-back {
+            background: #fff
+        }
+
+        .flip-front {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+            text-align: center;
+            letter-spacing: .5px
+        }
+
+        .flip-back {
+            transform: rotateY(180deg);
+            line-height: 1.6;
+            font-size: 15px
+        }
+
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #334155
+        }
+
+        .light .footer {
+            border-color: #cbd5e1
+        }
+
+        img {
+            max-width: 100%;
+            height: auto
+        }
+
+        .navbar {
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .nav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .hero-wrap {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            flex-wrap: wrap
+        }
+
+        .projects {
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr))
+        }
+
+        @media(max-width:900px) {
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .navbar {
+                justify-content: center;
+                text-align: center
+            }
+
+            .nav {
+                justify-content: center
+            }
+
+            .hero h1 {
+                font-size: 34px
+            }
+
+            .container {
+                padding: 20px 14px
+            }
+        }
+
+        @media(max-width:600px) {
+
+            .btn,
+            .nav a {
+                padding: 9px 12px;
+                font-size: 14px
+            }
+
+            .logo {
+                width: 100%;
+                justify-content: center
+            }
+
+            .skills {
+                gap: 8px
+            }
+
+            .tag {
+                font-size: 13px
+            }
+
+            .flip-card {
+                min-height: 520px
+            }
+
+            .flip-inner {
+                min-height: 520px
+            }
+        }
+
+        .light .emp-head {
+            background: linear-gradient(135deg, #dbeafe, #dcfce7) !important;
+            border: 1px solid #cbd5e1 !important;
+            color: #111
+        }
+
+        .light .emp-card {
+            background: #ffffff !important;
+            color: #111 !important;
+            box-shadow: 0 0 0 1px #e5e7eb
+        }
+
+        .light .emp-card p,
+        .light .emp-head p {
+            color: #111 !important
+        }
+    </style>
 </head>
 
 <body>
-    <!-- Header for page  -->
-    <div class="header">
-        <div class="container">
-            <div class="content-center">
-                <div class="cc-profile-image">
-                    <a href="#"><img src="images/photo.png" alt="Image" /></a>
-                </div>
-                <div class="h2 title">Vansh Gala</div>
-                <p class="category text-white">
-                    Student
-                </p>
-                <a class="btn btn-primary" id="download">Download CV</a>
+    <div class="container">
+        <nav class="navbar">
+            <div class="logo" style="display:flex;align-items:center;gap:10px;"><img src="images/photo.png"
+                    alt="Profile" onclick="openPhoto(this.src)"
+                    style="width:42px;height:42px;border-radius:50%;object-fit:cover;cursor:pointer;border:2px solid rgba(255,255,255,.2);">VG
             </div>
-        </div>
-    </div>
-    <!-- End of the Header -->
+            <div class="nav"><a href="#projects">📁 Projects</a><a href="#contact">✉ Contact</a><a
+                    href="javascript:void(0)" onclick="toggleMode()">🌓 Theme</a></div>
+        </nav>
+        <div class="grid">
+            <div class="hero">
+                <div class="hero-wrap" style="align-items:flex-start;">
 
-    <!-- Start of the Navbar -->
-    <div class="navbar sticky-top">
-        <a href="#about-me">About Me </a>
-        <a href="#skills">Skills</a>
-        <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
-        <a href="#education">Education</a>
-        <a href="#certificate">Certificates</a>
-    </div>
-    <!-- End of the Navbar -->
+                    <div style="flex:1;min-width:280px;max-width:760px;">
+                        <h1>Vansh Gala</h1>
+                        <p class="muted">JAVA Backend Developer • SpringBoot Framework • B.E. in Computer Engineering
+                            Minors in Cybersecurity • CTF Competitor • Cyber Security Enthusiast • Bug Bounty Hunter</p>
+                        <p style="margin-top:12px;line-height:1.6;">I am a Backend Developer specializing in Java and
+                            Spring Boot, with hands-on experience designing and developing scalable, high-performance
+                            microservices architectures. My expertise lies in building reliable backend systems with a
+                            strong emphasis on clean code, maintainability, performance optimization, and production
+                            readiness.
 
-    <!-- Start of the page -->
-    <div class="row">
-        <!-- Start of the Side bar -->
-        <div class="side">
-            <!-- Start of the Contact Me -->
-            <div class="card" id="contact">
-                <div class="container">
-                    <h2>Contact Me</h2>
-                    <p><i class="material-icons">mail</i>vansh.gala2024@gmail.com</p>
-                    <p><i class="material-icons">place</i>Mumbai, India</p>
-                    <div class="button-conatiner">
-                        <a id="github" href="https://github.com/Vansh-829" target="_blank" <i
-                            style="font-size:30px;text-decoration:none;color:black;" class="fa fa-github"></i></a>
-                        <a href="https://www.linkedin.com/in/vansh-gala/" target="_blank" <i
-                            style="font-size:30px;text-decoration:none;color:#1963A4;"
-                            class="fa fa-linkedin-square"></i></a>
+                            In my recent role, I enhanced the performance and responsiveness of Spring Boot–based
+                            microservices by implementing distributed caching, load balancing strategies, and targeted
+                            code refactoring, which resulted in measurable system improvements and earned me two formal
+                            appreciations for outstanding contributions.
+
+                            I have collaborated closely with cross-functional teams to integrate enterprise services
+                            into distributed systems, ensuring seamless communication, smooth deployments, and stable
+                            production releases. Additionally, I have designed and developed RESTful APIs that expanded
+                            product capabilities, improved system interoperability, and enhanced both developer and
+                            end-user experience.
+
+                            I am passionate about solving complex backend engineering challenges, optimizing large-scale
+                            systems, and delivering robust, secure, and maintainable Java-based solutions that drive
+                            business value and operational efficiency.</p>
+                        <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;"><button class="btn"
+                                onclick="window.print()">📄 Resume</button><a class="btn"
+                                href="https://linkedin.com/in/vansh-gala/" target="_blank">💼 LinkedIn</a><a class="btn"
+                                href="https://github.com/Vansh-829/" target="_blank">💻 GitHub</a></div>
                     </div>
                 </div>
             </div>
-            <!-- End of the Contact Me  -->
-
-            <!-- Start of About Me -->
-            <div class="card" id="about-me">
-                <div class="container">
-                    <h2>About Me</h2>
-                    <p>I am flexible, reliable and possess excellent time keeping skills. I am an
-                        enthusiastic,self-motivated, reliable, responsible and hard working person. I am a mature team
-                        worker and adaptable to all challenging situations. I am able to work well both in a team
-                        environment as well as individually.</p>
-                </div>
-            </div>
-            <!-- End of the About Me -->
-
-            <!-- Start of the Skills -->
-            <div class="card" id="skills">
-                <div class="container">
-                    <h2>Skills</h2>
-                    <center>
-
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JAVASCRIPT</span>
-                        <span>PYTHON</span>
-                        <span>JAVA</span>
-                        <span>C </span>
-                        <span>C++ </span>
-                        <span>PHP</span>
-                        <span>MYSQL</span>
-                    </center>
-                </div>
-            </div>
-            <!-- End of the Skills -->
-
-        </div>
-        <!-- End of the Sidebar -->
-
-        <!-- Start of the main page  -->
-        <div class="main">
-            <!-- Start of the Experience card -->
-            <div class="card" id="experience">
-                <div class="container">
-                    <h2>Experience</h2>
-                    <div class="card">
-                        <div class="row">
-                            <div class="col-md-3 bg-primary">
-                                <div class="card-body cc-experience-header">
-                                    <p><i class="fa fa-calendar"></i> Aug 2022 - Sept 2022 </p>
-                                    <div class="h5">अर्थस्वातंत्र्य (AS-44)</div>
-                                </div>
-                            </div>
-                            <div class="col-md-9">
-                                <div class="card-body">
-                                    <div class="h5">Intern</div>
-                                    <p>
-                                        <ul>
-                                            <li>Implemented internal best practices to manage data workflows and processing tasks.</li>
-                                            <li>Attended and participated in meetings and brainstorming sessions with team members.</li>
-                                            <li>Reported errors and issues, clearly documenting impact and context.</li>
-                                            <li>Executed scripts to communicate with back-end servers and provide real-time updates.</li>
-                                        </ul></p>
-                                </div>
-                            </div>
+            <div class="card">
+                <h2>Employment History</h2>
+                <div style="margin-top:20px;display:grid;gap:18px;">
+                    <div style="padding:18px;border-radius:18px;background:linear-gradient(135deg,rgba(56,189,248,.18),rgba(34,197,94,.12));border:1px solid rgba(255,255,255,.08);"
+                        class="emp-head">
+                        <p style="font-size:18px;font-weight:bold;">Tata Consultancy Services</p>
+                        <p style="margin-top:6px;color:#cbd5e1;">Systems Engineer</p>
+                    </div>
+                    <div style="display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:start;">
+                        <div
+                            style="padding:10px 12px;border-radius:14px;background:#1e293b;text-align:center;font-weight:bold;">
+                            Nov 2024</div>
+                        <div style="padding:16px;border-radius:18px;background:#0f172a;border-left:4px solid #38bdf8;"
+                            class="emp-card">
+                            <p style="font-weight:bold;">ILP</p>
+                            <p style="margin-top:6px;color:#cbd5e1;">Trainee</p>
+                            <p style="margin-top:6px;font-size:14px;color:#94a3b8;">14 Nov 2024 - 27 Dec 2024</p>
+                        </div>
+                    </div>
+                    <div style="display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:start;">
+                        <div
+                            style="padding:10px 12px;border-radius:14px;background:#14532d;text-align:center;font-weight:bold;">
+                            Jan 2025</div>
+                        <div style="padding:16px;border-radius:18px;background:#0f172a;border-left:4px solid #22c55e;box-shadow:0 0 0 1px rgba(34,197,94,.15);"
+                            class="emp-card">
+                            <p style="font-weight:bold;">SBI YONO 2.0 DEV</p>
+                            <p style="margin-top:6px;color:#cbd5e1;">Java Backend Developer</p>
+                            <p style="margin-top:6px;font-size:14px;color:#94a3b8;">01 Jan 2025 - Current</p>
                         </div>
                     </div>
                 </div>
             </div>
-            <!-- End of the Experience card -->
-
-            <!-- Start of the Education card -->
-            <div class="card" id="education">
-                <div class="container">
-                    <h2>Education</h2>
-                    <div class="card">
-                        <div class="row">
-                            <div class="col-md-3 bg-primary" data-aos="fade-right">
-                                <div class="card-body cc-education-header">
-                                    <p><i class="fa fa-calendar"></i> 2020 - Current</p>
-                                    <div class="h5">Degree</div>
-                                </div>
-                            </div>
-                            <div class="col-md-9">
-                                <div class="card-body">
-                                    <div class="h5">B.E in Computer Engineering</div>
-                                    <p class="category"><img src="images\university.jpg" width="20px" height="20px">
-                                        University Of Mumbai</p>
-                                    <p class="category"><img src="images/college.jpg" width="20px" height="20px"> Shah &
-                                        Anchor Kutchhi Engineering College</p>
-                                    <ul>
-                                        <li>Minors in Cyber Security</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="row">
-                            <div class="col-md-3 bg-primary" data-aos="fade-right">
-                                <div class="card-body cc-education-header">
-                                    <p><i class="fa fa-calendar"></i> 2018 - 2020</p>
-                                    <div class="h5">High School</div>
-                                </div>
-                            </div>
-                            <div class="col-md-9">
-                                <div class="card-body">
-                                    <div class="h5">Higher Secondary School Certificate</div>
-                                    <p class="category"><img src="images\MSBSHSE_logo.jpg" width="20px" height="20px">
-                                        Maharashtra State Board of Secondary and Higher Secondary Education</p>
-                                    <p class="category">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;S. M. P. R. Jr. College</p>
-
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="row">
-                            <div class="col-md-3 bg-primary" data-aos="fade-right">
-                                <div class="card-body cc-education-header">
-                                    <p><i class="fa fa-calendar"></i> 2008 - 2018</p>
-                                    <div class="h5">School</div>
-                                </div>
-                            </div>
-                            <div class="col-md-9">
-                                <div class="card-body">
-                                    <div class="h5">Secondary School Certificate</div>
-                                    <p class="category"><img src="images\MSBSHSE_logo.jpg" width="20px" height="20px">
-                                        Maharashtra State Board of Secondary and Higher Secondary Education</p>
-                                    <p class="category"><img src="images\school.jpg" width="20px" height="20px">
-                                        Friends' Academy</p>
-
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
+        </div>
+        <div class="section grid">
+            <div class="card">
+                <h2>Experience</h2>
+                <ul class="list">
+                    <li>Implemented high-performance distributed caching using optimized query engines, reducing API
+                        latency and improving overall microservices performance and scalability.</li>
+                    <li>Developed and maintained backend microservices using REST APIs, Spring Boot, and modular
+                        architecture, including telecom-verification, IVR, and biometric-authentication services to
+                        support secure workflow automation.</li>
+                    <li>Designed and implemented dynamic notification, template-based SMS and OTP generation mechanisms
+                        with improved validation, error handling, and configuration flexibility.</li>
+                    <li>Built and deployed Spring Batch jobs for high-volume data processing, including scheduled batch
+                        operations, reusable domain models, and workflow orchestration across enterprise systems.</li>
+                    <li>Created master-data batch APIs and cache-loader utilities to synchronize and optimize data
+                        retrieval from SQL databases into distributed caching systems.</li>
+                    <li>Provided production support for mission-critical services, troubleshooting incidents, analyzing
+                        logs, and collaborating with cross-functional teams to maintain high availability and service
+                        uptime.</li>
+                    <li>Worked closely with DevOps, platform engineering, and integration teams to resolve environment
+                        and deployment issues related to containerized services, CI/CD pipelines, and microservice
+                        communication.</li>
+                    <li>Enhanced overall code quality by performing performance optimization, refactoring legacy
+                        components, and implementing clean architecture and industry best practices.</li>
+                    <li>Supported system enhancements, including delete endpoints, callback handlers, configuration
+                        updates, and reusable components to strengthen cross-service integration.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h2>Skills</h2>
+                <div class="skills" style="margin-top:14px;">
+                    <span class="tag">Java (Core & Advanced)</span><span class="tag">Bash/Shell Scripting</span><span
+                        class="tag">RESTful APIs</span><span class="tag">Spring Boot</span><span class="tag">Spring
+                        Cloud</span><span class="tag">Spring Data JPA</span><span class="tag">Spring
+                        Security</span><span class="tag">Spring Batch</span><span class="tag">MySQL</span><span
+                        class="tag">PostgreSQL</span><span class="tag">SQL Query Optimization</span><span
+                        class="tag">Database Migration Scripts</span><span class="tag">Git</span><span class="tag">CI/CD
+                        Collaboration</span><span class="tag">Container-based Environments</span><span class="tag">Log
+                        Analysis</span><span class="tag">JUnit</span><span class="tag">Unit Testing</span><span
+                        class="tag">Integration Testing</span><span class="tag">Refactoring</span><span
+                        class="tag">Problem-Solving</span><span class="tag">Time Management</span><span
+                        class="tag">Cross-Functional Collaboration</span>
                 </div>
             </div>
-            <!-- End of the Education card  -->
+        </div>
+
+        <div class="section" id="projects">
+            <h2 style="margin-bottom:18px;">Projects</h2>
+            <div class="projects">
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="flip-inner">
+                        <div class="flip-front">🎬 Video Streaming App</div>
+                        <div class="flip-back">Video Streaming App, Microservice architecture based WebApp, Personal
+                            Project, Built a scalable video streaming application using microservice architecture,
+                            improving modularity, performance, and system reliability., Implemented an API Gateway and
+                            Service Discovery Server to manage secure routing, dynamic service registration, and
+                            seamless inter-service communication., Developed core services including the Movie Catalog
+                            and Movie Streaming components, enabling fast metadata retrieval and high-quality adaptive
+                            streaming., Maintained a Centralized Configuration Server and applied best practices in
+                            distributed systems, including fault tolerance, observability, and CI/CD.</div>
+                    </div>
+                </div>
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="flip-inner">
+                        <div class="flip-front">🛡️ Email Sentinel</div>
+                        <div class="flip-back">Email Sentinel: Shielding your inbox from cyber threats, Chrome
+                            Extension, Personal Project, A chrome extension to protect your inbox from phishing attacks
+                            using machine learning techniques to identify phishing urls in the email body and alerting
+                            the user about the threat., Developed a Chrome extension aimed at bolstering cybersecurity
+                            by detecting phishing URLs through OAuth2 authentication and utilizing the Random Forest
+                            algorithm for classification.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="section grid">
+            <div class="card">
+                <h2>🚀 Achievements</h2>
+                <ul class="list">
+                    <li>Improved API responsiveness and system throughput by optimizing critical microservice
+                        components.</li>
+                    <li>Successfully engineered and deployed RESTful backend services that enhanced product
+                        functionality and scalability.</li>
+                    <li>Collaborated across teams to integrate enterprise services into microservices with seamless
+                        deployment execution.</li>
+                    <li>Provided reliable production support for mission-critical systems, ensuring high availability
+                        and reduced downtime.</li>
+                    <li>Built scalable batch-processing solutions using Spring Batch for enterprise-grade workflows.
+                    </li>
+                </ul>
+            </div>
+            <div class="card">
+                <h2>🏆 Awards</h2>
+                <ul class="list">
+                    <li>Received <strong>3 Formal Appreciations</strong> for exceptional contributions in improving
+                        performance and speed of Spring Boot–based microservices architecture.</li>
+                    <li>Recognized for delivering high-impact backend optimizations through caching, load balancing, and
+                        clean refactoring practices.</li>
+                    <li>Participated in CTF competition hosted by Indian Institute of Science (IISc), Cisco, Traboda
+                        CyberLabs, Team bi0s and secured 60th rank.</li>
+                </ul>
+            </div>
 
         </div>
-        <!-- End of the main page -->
-    </div>
-    <!-- End of the page -->
-    <div class="card" id="certificate">
-        <div class="container" style="margin-left:12%">
-            <h2>Certificates</h2>
+        <div class="footer" id="contact">
+            <h3 style="font-size:24px;margin-bottom:8px;">Vansh Gala</h3>
 
-            <div class="certificate" id="linux">
-                <button class="right"><i class="fa fa-eye"></i> View Document</button>
-                <span class="h5">Linux Fundamentals</span>
-                <span class="category">LearnQuest</span>
-            </div>
-            <div class="certificate" id="c_program">
-                <button class="right"><i class="fa fa-eye"></i> View Document</button>
-                <span class="h5">C for Everyone: Programming Fundamentals</span>
-                <span class="category">University of California, Santa Cruz</span>
-            </div>
-            <div class="certificate" id="python">
-                <button class="right"><i class="fa fa-eye"></i> View Document</button>
-                <span class="h5">Programming for Everybody (Getting Started with Python)</span>
-                <span class="category">University of Michigan</span>
-            </div>
-            <div class="certificate" id="python_dataStructure">
-                <button class="right"><i class="fa fa-eye"></i> View Document</button>
-                <span class="h5">Python Data Structures</span>
-                <span class="category">University of Michigan</span>
-            </div>
-            <div class="certificate" id="python_webData">
-                <button class="right"><i class="fa fa-eye"></i> View Document</button>
-                <span class="h5">Using Python to Access Web Data</span>
-                <span class="category">University of Michigan</span>
-            </div>
-            <div class="certificate" id="c_training">
-                <button class="right"><i class="fa fa-eye"></i> View Document</button>
-                <span class="h5">C Training</span>
-                <span class="category">Spoken Tutorial </span>
-            </div>
-            <div class="certificate" id="java_training">
-                <button class="right"><i class="fa fa-eye"></i> View Document</button>
-                <span class="h5">Java Training</span>
-                <span class="category">Spoken Tutorial </span>
-            </div>
-            <div class="certificate" id="python_training">
-                <button class="right"><i class="fa fa-eye"></i> View Document</button>
-                <span class="h5">Python 3.4.3 Training</span>
-                <span class="category">Spoken Tutorial </span>
+            <p style="color:#94a3b8;margin-bottom:14px;">
+                Backend Developer | Java | Spring Boot | Microservices
+            </p>
+
+            <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:14px;">
+                <a class="btn" href="mailto:vansh.gala2024@gmail.com">📧 Email</a>
+                <a class="btn" href="https://linkedin.com/in/vansh-gala/" target="_blank">💼 LinkedIn</a>
+                <a class="btn" href="https://github.com/Vansh-829/" target="_blank">💻 GitHub</a>
             </div>
 
-        </div>
-    </div>
-    <!-- Start of the footer -->
-    <footer class="footer-distributed">
-        <div class="footer-right">
-            <a href="https://www.linkedin.com/in/vansh-gala/" target="_blank"><i class="fa fa-linkedin"></i></a>
-            <a href="https://github.com/Vansh-829" target="_blank"><i class="fa fa-github"></i></a>
-        </div>
-        <div class="footer-left">
-            <p class="footer-links">
-                <a class="link-1" href="#">Home</a>
-                <a href="#about-me">About</a>
-                <a href="#experience">Experience</a>
-                <a href="#education">Education</a>
-                <a href="#certificate">Certificate</a>
-                <a href="#contact">Contact</a>
+            <p style="margin-bottom:12px;">
+                Open to opportunities in Backend Engineering & Java Development.
+            </p>
+
+            <p style="font-size:14px;color:#94a3b8;">
+                © 2026 Vansh Gala. Designed & Developed by Vansh Gala.
             </p>
         </div>
-    </footer>
-    <!-- End of the footer -->
-    <script src="https://code.jquery.com/jquery-3.6.1.js"
-        integrity="sha256-3zlB5s2uwoUzrXK3BT7AX3FyvojsraNFxCc2vC/7pNI=" crossorigin="anonymous"></script>
-    <script src="js/main.js"></script>
+        <div id="photoModal" onclick="closePhoto()" style="
+display:none;
+position:fixed;
+inset:0;
+z-index:9999;
+align-items:center;
+justify-content:center;
+padding:20px;
+background:rgba(5,10,20,.72);
+backdrop-filter:blur(14px);
+-webkit-backdrop-filter:blur(14px);
+transition:.3s;
+">
+
+            <!-- Close Button -->
+            <button onclick="closePhoto();event.stopPropagation();" style="
+    position:absolute;
+    top:22px;
+    right:22px;
+    width:46px;
+    height:46px;
+    border:none;
+    border-radius:50%;
+    font-size:22px;
+    cursor:pointer;
+    background:rgba(255,255,255,.14);
+    color:white;
+    backdrop-filter:blur(10px);
+    ">✕</button>
+
+            <!-- Enlarged Image -->
+            <img id="modalImg" src="" onclick="event.stopPropagation()" style="
+         max-width:92%;
+         max-height:92%;
+         border-radius:24px;
+         border:3px solid rgba(255,255,255,.75);
+         box-shadow:0 30px 80px rgba(0,0,0,.45);
+         animation:photoZoom .35s ease;
+         user-select:none;
+         -webkit-user-drag:none;
+         cursor:grab;
+         ">
+        </div>
+
+        <style>
+            @keyframes photoZoom {
+                from {
+                    transform: scale(.72);
+                    opacity: 0;
+                }
+
+                to {
+                    transform: scale(1);
+                    opacity: 1;
+                }
+            }
+
+            .logo img {
+                transition: .35s;
+                box-shadow: 0 0 0 rgba(255, 255, 255, 0);
+            }
+
+            .logo img:hover {
+                transform: scale(1.08);
+                box-shadow: 0 0 18px rgba(255, 255, 255, .28);
+            }
+        </style>
+        <script>function toggleMode() { document.body.classList.toggle('light') } function flipCard(card) { card.classList.toggle('flipped') }
+            function openPhoto(src) { document.getElementById('modalImg').src = src; document.getElementById('photoModal').style.display = 'flex' }
+            function closePhoto() { document.getElementById('photoModal').style.display = 'none' }</script>
 </body>
 
 </html>
